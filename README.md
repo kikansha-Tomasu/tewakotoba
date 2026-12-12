@@ -1,41 +1,43 @@
-# てわことば (TewaKotoba) — 完全API不要・ローカルAI手話翻訳＆学習スタジオ
+# TewaKotoba — Local AI Japanese Sign Language Studio
 
-**外部APIキー完全不要・すべてローカルPC上で完結**する、日本手話（JSL）の双方向翻訳・学習・図解＆HD動画生成アプリケーションです。
+[日本語はこちら](README.ja.md)
 
-## 搭載している高性能ローカルAIモデル（API不要）
+An application for bidirectional Japanese Sign Language (JSL) translation, learning, illustrated guides, and HD video generation. **No external API keys are required; everything runs locally on your PC.**
 
-1. **MediaPipe HandLandmarker (float16 GPU・アプリ本体に完全内蔵)**
-   - 両手42点3DランドマークをWebカメラ・アップロード画像・動画からローカルGPUでリアルタイム解析。
-   - スライディングウィンドウ軌道認識により、静止手形だけでなく「ありがとう」「こんにちは」「さようなら」「わかりました」「助けて」などの動的・両手手話もオフライン認識。
+## Local AI models
 
-2. **オンデバイス高性能LLM（Transformers.js + WebGPU）**
-   - **`onnx-community/Qwen3-4B-ONNX`**（推奨・RTX GPU最適 / Q4F16）
-   - **`onnx-community/Qwen3-1.7B-ONNX`**（高速バランス）
-   - **`onnx-community/Qwen2.5-1.5B-Instruct`**（軽量安定）
-   - 自由な日本語文からの自然な日本手話（JSL）語順・非手指動作（NMM）解説、および辞書外フレーズの手話動作・図解の自動設計を実行（初回のみモデルをブラウザキャッシュへ自動保存し、2回目以降はオフライン動作）。
+1. **MediaPipe HandLandmarker (float16 GPU, bundled with the app)**
+   - Analyzes 3D landmarks for both hands (42 points total) in real time from a webcam, uploaded images, or video, using the local GPU.
+   - Sliding-window trajectory recognition supports dynamic and two-handed signs offline, including “Thank you,” “Hello,” “Goodbye,” “I understand,” and “Help me.”
 
-3. **オンデバイス高性能マルチモーダルVLM（Transformers.js + WebGPU）**
-   - **`onnx-community/Qwen2.5-VL-3B-Instruct-ONNX`**（RTX GPU推奨）
-   - **`HuggingFaceTB/SmolVLM-500M-Instruct`**（超軽量高速）
-   - カメラ画面・画像から手の形や表情（NMM）を視覚的に詳細解析して日本語翻訳＆コーチングを生成。
+2. **On-device LLM (Transformers.js + WebGPU)**
+   - **`onnx-community/Qwen3-4B-ONNX`** (recommended; optimized for RTX GPUs / Q4F16)
+   - **`onnx-community/Qwen3-1.7B-ONNX`** (balanced performance)
+   - **`onnx-community/Qwen2.5-1.5B-Instruct`** (lightweight and stable)
+   - Converts free-form Japanese into natural JSL word order with non-manual marker (NMM) explanations, and automatically designs sign motions and illustrations for phrases not in the dictionary. Models are cached in the browser on first use and work offline on subsequent uses.
 
-4. **ローカル 3ステップ図解ポスター＆フルHD動画生成スタジオ**
-   - 任意のフレーズから **1500×880 3ステップ図解ポスターPNG**（①構え→②動き→③仕上げ）、**960×960 イラストカードPNG**、および **720p/1080p HDお手本動画（MP4/WebM・スロー再生＆リズムガイド音付き）** を完全ローカルで生成・保存。
+3. **On-device multimodal VLM (Transformers.js + WebGPU)**
+   - **`onnx-community/Qwen2.5-VL-3B-Instruct-ONNX`** (RTX GPU recommended)
+   - **`HuggingFaceTB/SmolVLM-500M-Instruct`** (ultra-lightweight)
+   - Visually analyzes hand shapes and facial expressions (NMM) from the camera or images to provide Japanese translations and coaching.
 
-## スタンドアロン実行ファイル（`TewaKotoba.exe`）
+4. **Local illustrated-guide and HD video studio**
+   - From any phrase, generate and save a **1500×880 three-step illustrated poster PNG** (① setup → ② movement → ③ finish), a **960×960 illustration card PNG**, and **720p/1080p example videos** (MP4/WebM with slow playback and an audio rhythm guide), entirely on your PC.
 
-- `TewaKotoba.exe` は Node.js ランタイム・サーバー・フロントエンド・MediaPipe GPUモデル（`hand_landmarker.task` ＋ WASM）・7,000語辞書を1ファイルに内蔵した Windows 実行ファイルです。
-- ダブルクリックするだけで起動し、Microsoft Edge / Google Chrome のアプリウィンドウで自動的に開きます。
+## Standalone executable (`TewaKotoba.exe`)
 
-## 開発・ビルドコマンド
+- `TewaKotoba.exe` is a single Windows executable containing the Node.js runtime, server, frontend, MediaPipe GPU model (`hand_landmarker.task` and WASM), and 7,000-word dictionary.
+- Double-click it to launch the app, which opens automatically in an app window in Microsoft Edge or Google Chrome.
+
+## Development and build commands
 
 ```powershell
-# 開発サーバー起動
+# Start the development server
 npm run dev
 
-# 本番ビルド
+# Build for production
 npm run build
 
-# スタンドアロン Windows 実行ファイル（TewaKotoba.exe）を再ビルド
+# Rebuild the standalone Windows executable (TewaKotoba.exe)
 npm run build:exe
 ```
